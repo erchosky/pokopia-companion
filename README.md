@@ -1,6 +1,6 @@
 # Pokopia Companion
 
-Mi compañero para **Pokémon Pokopia**: consultar Pokémon, objetos, recetas y pueblos, buscar lo que necesitas, planificar y guardar el progreso. Para tener las cosas a mano sin acabar con cuarenta pestañas abiertas, sabeehh.
+Si estás jugando a **Pokémon Pokopia** y acabas con cuarenta pestañas abiertas para encontrar una receta, te entiendo. **Pokopia Companion** reúne Pokémon, objetos, recetas y pueblos para consultar, buscar, planificar y guardar el progreso.
 
 Los datos conservan su fuente y su versión, y las recomendaciones explican por qué salen. Por dentro hay una base del juego, un proceso reproducible para transformar los datos y una app separada para revisar su calidad.
 
