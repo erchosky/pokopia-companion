@@ -1,10 +1,12 @@
 # Pokopia Companion
 
-Si estás jugando a **Pokémon Pokopia** y acabas con cuarenta pestañas abiertas para encontrar una receta, te entiendo. **Pokopia Companion** reúne Pokémon, objetos, recetas y pueblos para consultar, buscar, planificar y guardar el progreso.
+Guía y planificador para consultar Pokémon, objetos, recetas y pueblos de Pokémon Pokopia y guardar el progreso.
 
-Los datos conservan su fuente y su versión, y las recomendaciones explican por qué salen. Por dentro hay una base del juego, un proceso reproducible para transformar los datos y una app separada para revisar su calidad.
+El proyecto separa la aplicación, el procesamiento reproducible de datos y la administración de fuentes. La base local V3.1 conserva procedencia y versiones; las recomendaciones explican su motivo.
 
-La base local V3.1 y el primer conjunto de funciones de producto están terminados. Para retomar el proyecto, empieza por [el plan de ejecución](docs/EXECUTION_PLAN.md), [la arquitectura](docs/ARCHITECTURE.md), [la auditoría de datos](docs/DATA_AUDIT.md) y [la revisión de interfaz y experiencia](docs/UX_UI_AUDIT.md).
+[De dónde salen los datos](#de-dónde-salen-los-datos) · [Qué está hecho en local](#qué-está-hecho-en-local) · [Instalación y arranque](#instalación-y-arranque) · [Comprobar datos y aplicación](#comprobar-datos-y-aplicación)
+
+---
 
 ## De dónde salen los datos
 
@@ -19,7 +21,7 @@ La copia privada de investigación de Serebii no se sube a Git ni se publica. La
 
 La base local con datos está en `data/canonical/v3.1/pokopia-canonical.sqlite`. Configura `POKOPIA_DATABASE_PATH` solo si quieres usar otra ruta.
 
-## Cómo arrancarlo
+## Instalación y arranque
 
 ```bash
 npm install
