@@ -11,6 +11,15 @@ El proyecto separa la aplicación, el procesamiento reproducible de datos y la a
 
 [De dónde salen los datos](#de-dónde-salen-los-datos) · [Qué está hecho en local](#qué-está-hecho-en-local) · [Instalación y arranque](#instalación-y-arranque) · [Comprobar datos y aplicación](#comprobar-datos-y-aplicación)
 
+
+## Cómo se ve
+
+Así se veía la app durante el desarrollo: la portada con el buscador y las distintas secciones, y la parte de planificación de pueblos desde el móvil.
+
+![Portada de Pokopia Companion](docs/screenshots/iteration-2/home-desktop.png)
+
+<p align="center"><img src="docs/screenshots/iteration-3-town-mobile.png" alt="Planificación de pueblos en móvil" width="300"></p>
+
 ---
 
 ## De dónde salen los datos
