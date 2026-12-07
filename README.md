@@ -1,5 +1,10 @@
 # Pokopia Companion
 
+La idea es tener una especie de compañero de partida para Pokémon Pokopia, donde puedas consultar las cosas sin estar abriendo veinte pestañas cada vez que quieres saber algo del juego.
+
+Tiene Pokédex, objetos, recetas, información de pueblos, buscador y progreso personal. También he montado una parte de administración para revisar los datos y de dónde salen, porque no sirve de mucho una guía si la información no es fiable.
+
+
 Guía y planificador para consultar Pokémon, objetos, recetas y pueblos de Pokémon Pokopia y guardar el progreso.
 
 El proyecto separa la aplicación, el procesamiento reproducible de datos y la administración de fuentes. La base local V3.1 conserva procedencia y versiones; las recomendaciones explican su motivo.
