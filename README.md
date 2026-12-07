@@ -12,6 +12,10 @@ El proyecto separa la aplicación, el procesamiento reproducible de datos y la a
 [De dónde salen los datos](#de-dónde-salen-los-datos) · [Qué está hecho en local](#qué-está-hecho-en-local) · [Instalación y arranque](#instalación-y-arranque) · [Comprobar datos y aplicación](#comprobar-datos-y-aplicación)
 
 
+## Por dónde empezaría
+
+Cuando tengo una receta en mente, lo que quiero es encontrarla, ver qué pide y dejar apuntado lo que me falta. Ese es el recorrido que yo probaría primero entre el buscador y el planificador. La parte de administración está aparte y conserva de dónde ha salido cada dato.
+
 ## Cómo se ve
 
 Así se veía la app durante el desarrollo: la portada con el buscador y las distintas secciones, y la parte de planificación de pueblos desde el móvil.
