@@ -34,4 +34,4 @@ become prerequisites. The graph test for Treasure Map 1 locks direction and the 
 ## Scope
 
 Iteration 4 adds five Important Requests, six Treasure Maps, 53 Music CDs and 14 Ditto Moves. Forms
-and Lost Relics remain research gaps for the reasons in `ITERATION_4_AUDIT.md`.
+and Lost Relics remain research gaps.
