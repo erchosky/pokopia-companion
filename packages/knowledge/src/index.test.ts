@@ -147,6 +147,15 @@ function repository(): GameDataRepository {
   };
 }
 
+// The canonical database is private data and is not published with the code: without it these
+// tests are reported as skipped; with it they always run.
+const canonicalDatabase = [
+  'data/canonical/v3.1/pokopia-canonical.sqlite',
+  'audit-data/pokopia-review.sqlite',
+]
+  .map((path) => join(findRepositoryRoot(), path))
+  .find((path) => existsSync(path));
+
 describe('knowledge graph', () => {
   it('keeps direction and epistemic class on semantic relationships', () => {
     const graph = createKnowledgeGraph(repository());
@@ -254,57 +263,53 @@ describe('knowledge graph', () => {
     expect(new Set(relation?.evidence.map((entry) => entry.source.url)).size).toBe(2);
   });
 
-  it('traverses the real Neo Dowsing Machine dependency chain through Dowsing Machine', () => {
-    const root = findRepositoryRoot();
-    const canonical = join(root, 'data/canonical/v3.1/pokopia-canonical.sqlite');
-    const review = join(root, 'audit-data/pokopia-review.sqlite');
-    const database = existsSync(canonical) ? canonical : review;
-    expect(existsSync(database), `Real canonical database missing: ${database}`).toBe(true);
-    const data = createGameDataRepository(database);
-    const graph = createKnowledgeGraph(data);
-    const neo = graph.resolve('item', 'neo-dowsing-machine');
-    expect(neo).not.toBeNull();
-    const traversal = graph.getDependencies(neo!);
-    expect(traversal.nodes).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ kind: 'recipe', slug: 'neo-dowsing-machine' }),
-        expect.objectContaining({ kind: 'item', slug: 'dowsing-machine' }),
-        expect.objectContaining({ kind: 'recipe', slug: 'dowsing-machine' }),
-        expect.objectContaining({ kind: 'material', slug: 'pokemetal' }),
-      ]),
-    );
-    expect(traversal.cycles).toEqual([]);
-  });
+  it.skipIf(!canonicalDatabase)(
+    'traverses the real Neo Dowsing Machine dependency chain through Dowsing Machine',
+    () => {
+      const data = createGameDataRepository(canonicalDatabase!);
+      const graph = createKnowledgeGraph(data);
+      const neo = graph.resolve('item', 'neo-dowsing-machine');
+      expect(neo).not.toBeNull();
+      const traversal = graph.getDependencies(neo!);
+      expect(traversal.nodes).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ kind: 'recipe', slug: 'neo-dowsing-machine' }),
+          expect.objectContaining({ kind: 'item', slug: 'dowsing-machine' }),
+          expect.objectContaining({ kind: 'recipe', slug: 'dowsing-machine' }),
+          expect.objectContaining({ kind: 'material', slug: 'pokemetal' }),
+        ]),
+      );
+      expect(traversal.cycles).toEqual([]);
+    },
+  );
 
-  it('keeps Treasure Map requirements, rewards and unlocks in the documented direction', () => {
-    const canonical = existsSync(
-      join(findRepositoryRoot(), 'data/canonical/v3.1/pokopia-canonical.sqlite'),
-    )
-      ? join(findRepositoryRoot(), 'data/canonical/v3.1/pokopia-canonical.sqlite')
-      : join(findRepositoryRoot(), 'audit-data/pokopia-review.sqlite');
-    const graph = createKnowledgeGraph(createGameDataRepository(canonical));
-    const map = graph.resolve('treasure_map', 'treasure-map-1');
-    expect(map).not.toBeNull();
-    const relations = graph.getRelations(map!);
-    expect(relations).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          from: map,
-          predicate: 'treasure_map_requires_item',
-          to: expect.objectContaining({ slug: 'dowsing-machine' }),
-        }),
-        expect.objectContaining({
-          from: map,
-          predicate: 'treasure_map_rewards_item',
-          to: expect.objectContaining({ slug: 'decorative-great-ball' }),
-        }),
-        expect.objectContaining({
-          from: map,
-          predicate: 'treasure_map_unlocks_recipe',
-          to: expect.objectContaining({ slug: 'decorative-great-ball' }),
-        }),
-      ]),
-    );
-    expect(graph.getDependencies(map!).cycles).toEqual([]);
-  });
+  it.skipIf(!canonicalDatabase)(
+    'keeps Treasure Map requirements, rewards and unlocks in the documented direction',
+    () => {
+      const graph = createKnowledgeGraph(createGameDataRepository(canonicalDatabase!));
+      const map = graph.resolve('treasure_map', 'treasure-map-1');
+      expect(map).not.toBeNull();
+      const relations = graph.getRelations(map!);
+      expect(relations).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            from: map,
+            predicate: 'treasure_map_requires_item',
+            to: expect.objectContaining({ slug: 'dowsing-machine' }),
+          }),
+          expect.objectContaining({
+            from: map,
+            predicate: 'treasure_map_rewards_item',
+            to: expect.objectContaining({ slug: 'decorative-great-ball' }),
+          }),
+          expect.objectContaining({
+            from: map,
+            predicate: 'treasure_map_unlocks_recipe',
+            to: expect.objectContaining({ slug: 'decorative-great-ball' }),
+          }),
+        ]),
+      );
+      expect(graph.getDependencies(map!).cycles).toEqual([]);
+    },
+  );
 });

@@ -105,36 +105,39 @@ describe('legacy snapshot repository', () => {
     expect(town?.treasure).toEqual(['Small lost relic']);
   });
 
-  it('projects Iteration 4 domains from the immutable canonical snapshot', () => {
-    const canonical = resolveDatabasePath();
-    expect(canonical).not.toBeNull();
-    const repository = new LegacySnapshotRepository(canonical!, 'canonical');
-    expect(repository.listQuests()).toHaveLength(5);
-    expect(repository.listTreasureMaps()).toHaveLength(6);
-    expect(repository.listCollectibles()).toHaveLength(53);
-    expect(repository.listCollectibles({ scope: 'base_game' })).toHaveLength(43);
-    expect(repository.listCollectibles({ scope: 'expansion' })).toHaveLength(10);
-    expect(repository.listDittoMoves()).toHaveLength(14);
-    expect(repository.getTreasureMap('treasure-map-6')?.qualityWarnings).toHaveLength(1);
-    expect(repository.getDittoMove('water-gun')?.mealBoost?.meal).toBe('Soup');
-    const recipes = repository.listRecipes(10_000);
-    expect(recipes).toHaveLength(882);
-    expect(
-      recipes.every(
-        (recipe) => recipe.outputQuantity === null && recipe.outputQuantityStatus === 'unknown',
-      ),
-    ).toBe(true);
-    expect(repository.listAutomationSystems()).toHaveLength(15);
-    expect(
-      repository
-        .listAutomationSystems()
-        .find((system) => system.slug === 'sprinkler')
-        ?.quantitative.map((entry) => [entry.predicate, entry.value, entry.unit]),
-    ).toEqual([
-      ['watering_axial_range', 5, 'tile'],
-      ['watering_capacity', 60, 'tile'],
-    ]);
-  });
+  // The canonical snapshot is private data: without it this test is reported as skipped.
+  it.skipIf(!resolveDatabasePath())(
+    'projects Iteration 4 domains from the immutable canonical snapshot',
+    () => {
+      const canonical = resolveDatabasePath();
+      const repository = new LegacySnapshotRepository(canonical!, 'canonical');
+      expect(repository.listQuests()).toHaveLength(5);
+      expect(repository.listTreasureMaps()).toHaveLength(6);
+      expect(repository.listCollectibles()).toHaveLength(53);
+      expect(repository.listCollectibles({ scope: 'base_game' })).toHaveLength(43);
+      expect(repository.listCollectibles({ scope: 'expansion' })).toHaveLength(10);
+      expect(repository.listDittoMoves()).toHaveLength(14);
+      expect(repository.getTreasureMap('treasure-map-6')?.qualityWarnings).toHaveLength(1);
+      expect(repository.getDittoMove('water-gun')?.mealBoost?.meal).toBe('Soup');
+      const recipes = repository.listRecipes(10_000);
+      expect(recipes).toHaveLength(882);
+      expect(
+        recipes.every(
+          (recipe) => recipe.outputQuantity === null && recipe.outputQuantityStatus === 'unknown',
+        ),
+      ).toBe(true);
+      expect(repository.listAutomationSystems()).toHaveLength(15);
+      expect(
+        repository
+          .listAutomationSystems()
+          .find((system) => system.slug === 'sprinkler')
+          ?.quantitative.map((entry) => [entry.predicate, entry.value, entry.unit]),
+      ).toEqual([
+        ['watering_axial_range', 5, 'tile'],
+        ['watering_capacity', 60, 'tile'],
+      ]);
+    },
+  );
 
   it('fails explicitly instead of treating a corrupt SQLite file as empty canonical data', () => {
     const directory = mkdtempSync(join(tmpdir(), 'pokopia-corrupt-db-test-'));
