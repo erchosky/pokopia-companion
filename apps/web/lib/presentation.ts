@@ -27,9 +27,3 @@ export function humanizeGameValue(value: string | null | undefined): string {
     .replaceAll('_', ' ')
     .trim();
 }
-
-export function sourceStatusLabel(status: string): string {
-  if (status === 'confirmed') return 'Dato confirmado';
-  if (status === 'unverified') return 'Pendiente de revisión';
-  return 'Estado desconocido';
-}
