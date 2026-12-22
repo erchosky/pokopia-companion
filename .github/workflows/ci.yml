@@ -23,4 +23,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # The canonical database is private: compile against a tiny invented one.
+      - run: node scripts/create-example-database.mjs "$RUNNER_TEMP/example.sqlite"
       - run: npm run build
+        env:
+          POKOPIA_DATABASE_PATH: ${{ runner.temp }}/example.sqlite

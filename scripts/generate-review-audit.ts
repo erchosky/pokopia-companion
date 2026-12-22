@@ -661,8 +661,7 @@ json('review-database-manifest.json', {
     'All source rows required to reproduce the 3,047 PostgreSQL runtime projections and 115 quantitative evidence records, plus deterministic evidence samples, dependent table cells, facts, links, raw relationships with both endpoints present, and matching RAG chunks.',
   excluded:
     'Non-projection page text, raw HTML, source assets, canonical rows outside the runtime/evidence set, and raw relationships with a missing selected endpoint.',
-  restoreBuild:
-    'POKOPIA_DATABASE_PATH="$PWD/audit-data/pokopia-review.sqlite" npm run build -- --env-mode=loose',
+  restoreBuild: 'POKOPIA_DATABASE_PATH="$PWD/audit-data/pokopia-review.sqlite" npm run build',
 });
 
 const roles = uniqueBy(

@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findRepositoryRoot } from '@pokopia/game-data';
-import { Badge, Card, Metric, PageIntro } from '@pokopia/ui';
+import { Badge, Card, EmptyState, Metric, PageIntro } from '@pokopia/ui';
 
 export const metadata = { title: 'Planner 5.5' };
 
@@ -31,6 +31,18 @@ export default function PlannerInspectionPage() {
   const capabilities = read<CapabilityAudit>('capability-flags.json');
   const performance = read<PerformanceAudit>('performance.json');
   const regression = read<RegressionAudit>('deterministic-regression.json');
+  if (!capabilities || !performance || !regression)
+    return (
+      <main>
+        <PageIntro eyebrow="Admin / dev" title="Inspección del Planner 5.5">
+          <p>Diagnósticos del planificador: capacidades, determinismo y tamaño del grafo.</p>
+        </PageIntro>
+        <EmptyState title="Todavía no hay informe del planificador">
+          Se genera en este equipo a partir de la base de datos con{' '}
+          <code>npm run audit:iteration-5-5</code>. No se publica con el código.
+        </EmptyState>
+      </main>
+    );
   const twenty = performance.cases.find((entry) => entry.id === '20-goals');
   return (
     <main>
@@ -85,8 +97,8 @@ export default function PlannerInspectionPage() {
   );
 }
 
-function read<T>(name: string): T {
-  return JSON.parse(
-    readFileSync(join(findRepositoryRoot(), 'audit-data/iteration-5-5', name), 'utf8'),
-  ) as T;
+/** The audit files are generated locally; null while they do not exist. */
+function read<T>(name: string): T | null {
+  const path = join(findRepositoryRoot(), 'audit-data/iteration-5-5', name);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as T) : null;
 }

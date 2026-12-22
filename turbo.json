@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["POKOPIA_*", "DATABASE_URL", "NEXT_PUBLIC_*", "SUPABASE_*"],
   "tasks": {
     "dev": {
       "cache": false,
@@ -7,6 +8,14 @@
     },
     "build": {
       "dependsOn": ["^build"]
+    },
+    "@pokopia/web#build": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "@pokopia/admin#build": {
+      "dependsOn": ["^build"],
+      "cache": false
     },
     "lint": {
       "dependsOn": ["^lint"]

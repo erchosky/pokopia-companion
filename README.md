@@ -53,6 +53,13 @@ npm run dev             # web: http://localhost:3000
 npm run dev:admin       # administración: http://localhost:3001
 ```
 
+Sin la base privada también se puede compilar y ver la interfaz, con una base mínima inventada:
+
+```bash
+node scripts/create-example-database.mjs ./data/canonical/example.sqlite
+POKOPIA_DATABASE_PATH="$PWD/data/canonical/example.sqlite" npm run dev
+```
+
 Antes de abrir la administración, copia `.env.example` a `.env.local` y configura sus dos secretos exclusivos. Sin ellos, la app de administración bloquea el acceso.
 
 ## De dónde salen los datos
