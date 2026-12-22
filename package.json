@@ -50,13 +50,18 @@
     "@types/node": "22.20.1",
     "@eslint/js": "9.39.5",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.3.0",
+    "eslint-config-next": "16.5.3",
     "globals": "17.9.0",
     "prettier": "3.9.6",
     "tsx": "4.23.11",
     "turbo": "2.10.9",
     "typescript": "5.8.3",
     "typescript-eslint": "8.66.0",
-    "vitest": "3.2.4"
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "parse5": "^8.1.1",
+    "parse5-htmlparser2-tree-adapter": "^8.0.0",
+    "parse5-parser-stream": "^8.0.0"
   }
 }

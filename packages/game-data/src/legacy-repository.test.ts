@@ -1,10 +1,19 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import Database from 'better-sqlite3';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { automationRelevanceFor, LegacySnapshotRepository } from './legacy-repository';
-import { resolveDatabasePath } from './path';
+import { findRepositoryRoot } from './path';
+
+// The canonical snapshot is private data and is not published with the code. Looked up by its own
+// path, not through POKOPIA_DATABASE_PATH, which may point to the invented example database.
+const canonicalDatabase = [
+  'data/canonical/v3.1/pokopia-canonical.sqlite',
+  'audit-data/pokopia-review.sqlite',
+]
+  .map((path) => join(findRepositoryRoot(), path))
+  .find((path) => existsSync(path));
 
 const temporary: string[] = [];
 afterEach(() =>
@@ -105,12 +114,10 @@ describe('legacy snapshot repository', () => {
     expect(town?.treasure).toEqual(['Small lost relic']);
   });
 
-  // The canonical snapshot is private data: without it this test is reported as skipped.
-  it.skipIf(!resolveDatabasePath())(
+  it.skipIf(!canonicalDatabase)(
     'projects Iteration 4 domains from the immutable canonical snapshot',
     () => {
-      const canonical = resolveDatabasePath();
-      const repository = new LegacySnapshotRepository(canonical!, 'canonical');
+      const repository = new LegacySnapshotRepository(canonicalDatabase!, 'canonical');
       expect(repository.listQuests()).toHaveLength(5);
       expect(repository.listTreasureMaps()).toHaveLength(6);
       expect(repository.listCollectibles()).toHaveLength(53);
