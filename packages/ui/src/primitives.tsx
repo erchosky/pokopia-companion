@@ -15,11 +15,14 @@ export function Header({
   title,
   subtitle,
   nav,
+  navigation,
   actions,
 }: {
   title: string;
   subtitle: string;
-  nav: readonly { href: string; label: string }[];
+  nav?: readonly { href: string; label: string }[];
+  /** Navegación propia de la app, por ejemplo con página activa. Sustituye a `nav`. */
+  navigation?: ReactNode;
   actions?: ReactNode;
 }) {
   return (
@@ -33,13 +36,15 @@ export function Header({
           <small>{subtitle}</small>
         </span>
       </a>
-      <nav aria-label="Navegación principal">
-        {nav.map((item) => (
-          <a key={item.href} href={item.href}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
+      {navigation ?? (
+        <nav aria-label="Navegación principal">
+          {nav?.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
       {actions ? <div className="header-actions">{actions}</div> : null}
     </header>
   );

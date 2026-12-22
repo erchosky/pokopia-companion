@@ -339,14 +339,14 @@ select {
   position: sticky;
   z-index: 20;
   top: 0;
-  width: min(1180px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 14px 0;
+  /* La franja ocupa todo el ancho; el contenido se alinea con la página. */
+  padding: 14px max(16px, calc((100% - 1180px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: rgba(255, 253, 248, 0.82);
+  background: rgba(255, 253, 248, 0.9);
+  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -380,8 +380,8 @@ select {
 .site-header nav {
   display: flex;
   flex: 1;
-  gap: 6px;
-  flex-wrap: wrap;
+  min-width: 0;
+  gap: 2px;
   justify-content: flex-end;
 }
 .header-actions {
@@ -389,8 +389,8 @@ select {
   align-items: center;
 }
 .site-header nav a {
-  min-height: 42px;
-  padding: 10px 12px;
+  min-height: 44px;
+  padding: 10px 11px;
   border-radius: 12px;
   color: var(--muted);
   font-size: 0.9rem;
@@ -400,6 +400,24 @@ select {
     color 0.15s ease,
     background 0.15s ease;
 }
+.command-trigger kbd {
+  white-space: nowrap;
+}
+@media (min-width: 761px) and (max-width: 1200px) {
+  .site-header {
+    gap: 14px;
+  }
+  .site-header nav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .command-trigger kbd {
+    display: none;
+  }
+}
+.site-header nav a[aria-current='page'],
 .site-header nav a:hover {
   background: #edf1e9;
   color: var(--forest);
@@ -948,6 +966,20 @@ main {
 .empty-state > span {
   font-size: 2rem;
   color: var(--forest);
+}
+.empty-state h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.5rem;
+}
+.empty-state code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.empty-state .button {
+  margin-top: 18px;
 }
 .empty-state h2 {
   color: var(--ink);

@@ -32,13 +32,13 @@ const quickActions = [
     icon: '◇',
     title: 'Fabrica algo',
     description: 'Calcula materiales para varias copias.',
-    action: 'Abrir crafting',
+    action: 'Calcular materiales',
   },
   {
     href: '/towns',
     icon: '⌂',
     title: 'Mejora un pueblo',
-    description: 'Niveles, unlocks, recursos y optimizer.',
+    description: 'Niveles, desbloqueos, recursos y residentes.',
     action: 'Elegir zona',
   },
   {
@@ -53,7 +53,7 @@ const quickActions = [
     icon: '⇄',
     title: 'Elige residentes',
     description: 'Rankings conservadores con evidencia.',
-    action: 'Comparar roles',
+    action: 'Comparar candidatos',
   },
   {
     href: '/buscar?q=resources',
@@ -73,7 +73,7 @@ const quickActions = [
     href: '/progression',
     icon: '↟',
     title: 'Avanza en la historia',
-    description: 'Requests, mapas y movimientos con requisitos trazables.',
+    description: 'Peticiones, mapas y movimientos con sus requisitos.',
     action: 'Abrir progresión',
   },
   {

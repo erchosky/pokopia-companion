@@ -8,9 +8,12 @@ export default function ErrorPage({
   return (
     <main>
       <div className="empty-state">
-        <h1>No se pudo leer el dataset</h1>
-        <p>La fuente sigue intacta. Revisa la ruta de la base de datos y vuelve a intentarlo.</p>
-        <button className="button" onClick={reset}>
+        <h1>No se han podido cargar los datos</h1>
+        <p>
+          Si acabas de clonar el proyecto, la base de datos no viene incluida: genérala con{' '}
+          <code>npm run data:process</code> o indica su ruta en <code>POKOPIA_DATABASE_PATH</code>.
+        </p>
+        <button type="button" className="button" onClick={reset}>
           Reintentar
         </button>
       </div>
