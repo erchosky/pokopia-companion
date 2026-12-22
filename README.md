@@ -4,8 +4,8 @@
 
 ![Portada de Pokopia Companion con el buscador y los accesos directos](docs/capturas/portada.webp)
 
-| Estado | Dónde funciona | Hecho con |
-| --- | --- | --- |
+| Estado        | Dónde funciona                | Hecho con                                |
+| ------------- | ----------------------------- | ---------------------------------------- |
 | 👉🏼👈🏻 A medias | Navegador, escritorio y móvil | Next.js, TypeScript, SQLite y PostgreSQL |
 
 La idea es tener una especie de compañero de partida para Pokémon Pokopia, donde puedas consultar las cosas sin estar abriendo veinte pestañas cada vez que quieres saber algo del juego.
@@ -28,7 +28,7 @@ Tiene Pokédex, objetos, recetas, información de pueblos, buscador y progreso p
 
 ![Cabecera nueva y aviso de que falta generar la base de datos](docs/capturas/sin-datos.webp)
 
-*La portada, el progreso y el pueblo son capturas reales de una versión anterior, porque la base de datos no se publica. La última es de la versión actual.*
+_La portada, el progreso y el pueblo son capturas reales de una versión anterior, porque la base de datos no se publica. La última es de la versión actual._
 
 ## Qué puedes hacer
 
